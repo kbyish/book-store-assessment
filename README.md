@@ -59,3 +59,9 @@ OpenLibraryBook.cs	Infrastructure	External API model
 OpenLibraryResponse.cs	Infrastructure	External API model
 CatalogBookDto.cs	Application	Use-case response DTO
 SearchCatalogHandler.cs	Application	Business use case
+
+
+## Angular commands 
+    ng new web --style=css --ssr=false --routing=false --skip-git
+
+    npm install primeng@^21.0.0 @primeuix/themes@^2.0.2 primeicons tailwindcss-primeui

@@ -4,7 +4,6 @@ using BookStore.Application.Features.Books.GetBooks;
 using BookStore.Application.Features.Books.UpdateBook;
 using BookStore.Application.Features.Books.DeleteBook;
 
-
 namespace BookStore.Api.Endpoints;
 
 public static class BooksEndpoints
