@@ -1,41 +1,80 @@
 using BookStore.Domain.Entities;
+using BookStore.Domain.Enums;
+
+using BookStore.Application.Contracts.Persistence;
+using BookStore.Infrastructure.Persistence;
+
 using Microsoft.EntityFrameworkCore;
 
-public class BookRepository : IBookRepository
+namespace BookStore.Infrastructure.Repositories;
+
+public sealed class BookRepository : IBookRepository
 {
-    private readonly ApplicationDbContext _db;
+    private readonly ApplicationDbContext _dbContext;
 
     public BookRepository(
-        ApplicationDbContext db)
+        ApplicationDbContext dbContext)
     {
-        _db = db;
+        _dbContext = dbContext;
     }
 
     public async Task<Book?> GetByIdAsync(Guid id)
     {
-        return await _db.Books.FindAsync(id);
+        return await _dbContext.Books
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id);
     }
 
-    public async Task<IReadOnlyList<Book>> GetAllAsync()
+    public async Task<IReadOnlyList<Book>> GetAllAsync(
+        Genre? genre = null,
+        int page = 1,
+        int pageSize = 10)
     {
-        return await _db.Books.ToListAsync();
+        IQueryable<Book> query =
+            _dbContext.Books.AsNoTracking();
+
+        if (genre.HasValue)
+        {
+            query =
+                query.Where(x =>
+                    x.Genre == genre.Value);
+        }
+
+        return await query
+            .OrderBy(x => x.Title)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
     }
 
     public async Task AddAsync(Book book)
     {
-        await _db.Books.AddAsync(book);
-        await _db.SaveChangesAsync();
+        await _dbContext.Books.AddAsync(book);
+
+        await _dbContext.SaveChangesAsync();
     }
 
     public async Task UpdateAsync(Book book)
     {
-        _db.Books.Update(book);
-        await _db.SaveChangesAsync();
+        _dbContext.Books.Update(book);
+
+        await _dbContext.SaveChangesAsync();
     }
 
     public async Task DeleteAsync(Book book)
     {
-        _db.Books.Remove(book);
-        await _db.SaveChangesAsync();
+        _dbContext.Books.Remove(book);
+
+        await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task<bool> ExistsAsync(
+        string? isbn,
+        string openLibraryKey)
+    {
+        return await _dbContext.Books
+            .AnyAsync(x =>
+                x.Isbn == isbn ||
+                x.OpenLibraryKey == openLibraryKey);
     }
 }
