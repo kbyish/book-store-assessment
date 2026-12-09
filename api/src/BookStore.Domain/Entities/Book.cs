@@ -32,13 +32,27 @@ public class Book : BaseEntity
     public Book(
         string title,
         string author,
+        string? isbn,
+        int publishedYear,
+        string? coverUrl,
+        string openLibraryKey,
+        string description,
         Genre genre,
         decimal price,
         int stock)
     {
         Id = Guid.NewGuid();
+
         Title = title;
         Author = author;
+
+        Isbn = isbn;
+        PublishedYear = publishedYear;
+        CoverUrl = coverUrl;
+
+        OpenLibraryKey = openLibraryKey;
+        Description = description;
+
         Genre = genre;
         Price = price;
         Stock = stock;

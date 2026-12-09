@@ -1,8 +1,7 @@
-//using BookStore.Application.Features.Books.CreateBook;
-//using BookStore.Application.Features.Books.DeleteBook;
 using BookStore.Application.Features.Books.GetBookById;
 using BookStore.Application.Features.Books.GetBooks;
-//using BookStore.Application.Features.Books.UpdateBook;
+using BookStore.Application.Features.Books.CreateBook;
+
 
 namespace BookStore.Api.Endpoints;
 
@@ -37,7 +36,7 @@ public static class BooksEndpoints
                 return Results.Ok(result);
             });
 
-/*
+
         group.MapPost("/",
             async (
                 CreateBookCommand command,
@@ -54,38 +53,6 @@ public static class BooksEndpoints
                     id);
             });
 
-        group.MapPut("/{id:guid}",
-            async (
-                Guid id,
-                UpdateBookCommand command,
-                UpdateBookHandler handler,
-                CancellationToken ct) =>
-            {
-                if (id != command.Id)
-                {
-                    return Results.BadRequest();
-                }
-
-                await handler.HandleAsync(
-                    command,
-                    ct);
-
-                return Results.NoContent();
-            });
-
-        group.MapDelete("/{id:guid}",
-            async (
-                Guid id,
-                DeleteBookHandler handler,
-                CancellationToken ct) =>
-            {
-                await handler.HandleAsync(
-                    new DeleteBookCommand(id),
-                    ct);
-
-                return Results.NoContent();
-            });
-*/
         return group;
     }
 }

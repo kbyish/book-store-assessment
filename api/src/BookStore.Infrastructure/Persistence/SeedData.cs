@@ -15,16 +15,26 @@ public static class SeedData
 
         var books = new List<Book>
         {
-            new(
+            new Book(
                 "Clean Architecture",
                 "Robert C. Martin",
+                "9780134494166",
+                2017,
+                null,
+                "/works/OL1968368W",
+                "Software architecture and design principles.",
                 Genre.Science,
                 49.99m,
                 10),
 
-            new(
+            new Book(
                 "Domain Driven Design",
                 "Eric Evans",
+                "9780321125217",
+                2003,
+                null,
+                "/works/OL45804W",
+                "Tackling complexity in software.",
                 Genre.Science,
                 59.99m,
                 5)
