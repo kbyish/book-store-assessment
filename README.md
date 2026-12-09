@@ -25,3 +25,5 @@ API
  
 ✅ Solution Structure Created
 Commands
+
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite --version "10.*" 
