@@ -57,4 +57,31 @@ public class Book : BaseEntity
         Price = price;
         Stock = stock;
     }
+
+    public void Update(
+        string title,
+        string author,
+        string? isbn,
+        int publishedYear,
+        string? coverUrl,
+        string openLibraryKey,
+        string description,
+        Genre genre,
+        decimal price,
+        int stock)
+    {
+        Title = title;
+        Author = author;
+
+        Isbn = isbn;
+        PublishedYear = publishedYear;
+        CoverUrl = coverUrl;
+
+        OpenLibraryKey = openLibraryKey;
+        Description = description;
+
+        Genre = genre;
+        Price = price;
+        Stock = stock;
+    }
 }

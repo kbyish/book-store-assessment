@@ -1,7 +1,8 @@
-using BookStore.Application.Features.Books.GetBookById;
-using BookStore.Application.Features.Books.GetBooks;
 using BookStore.Application.Features.Books.CreateBook;
 
+using BookStore.Application.Features.Books.GetBookById;
+using BookStore.Application.Features.Books.GetBooks;
+using BookStore.Application.Features.Books.UpdateBook;
 
 namespace BookStore.Api.Endpoints;
 
@@ -51,6 +52,26 @@ public static class BooksEndpoints
                 return Results.Created(
                     $"/api/books/{id}",
                     id);
+            });
+
+
+        group.MapPut("/{id:guid}",
+            async (
+                Guid id,
+                UpdateBookCommand command,
+                UpdateBookHandler handler,
+                CancellationToken ct) =>
+            {
+                if (id != command.Id)
+                {
+                    return Results.BadRequest();
+                }
+
+                await handler.HandleAsync(
+                    command,
+                    ct);
+
+                return Results.NoContent();
             });
 
         return group;
