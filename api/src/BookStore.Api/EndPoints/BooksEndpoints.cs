@@ -1,8 +1,9 @@
 using BookStore.Application.Features.Books.CreateBook;
-
 using BookStore.Application.Features.Books.GetBookById;
 using BookStore.Application.Features.Books.GetBooks;
 using BookStore.Application.Features.Books.UpdateBook;
+using BookStore.Application.Features.Books.DeleteBook;
+
 
 namespace BookStore.Api.Endpoints;
 
@@ -74,6 +75,21 @@ public static class BooksEndpoints
                 return Results.NoContent();
             });
 
+        
+                group.MapDelete("/{id:guid}",
+            async (
+                Guid id,
+                DeleteBookHandler handler,
+                CancellationToken ct) =>
+            {
+                await handler.HandleAsync(
+                    new DeleteBookCommand(id),
+                    ct);
+
+                return Results.NoContent();
+            });
+
         return group;
+
     }
 }
