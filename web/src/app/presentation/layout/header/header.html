@@ -1,0 +1,33 @@
+<header class="bg-surface-0 border-b border-surface-200 px-6 py-4 shadow-xs">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Brand -->
+    <div class="flex items-center gap-3">
+      <i class="pi pi-book text-2xl text-primary"></i>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-surface-900">Book Store</h1>
+        <p class="text-xs text-surface-500">Inventory &amp; Open Library Catalog</p>
+      </div>
+    </div>
+
+    <!-- Controls: Genre Filter & Add Book -->
+    <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+      <p-select
+        [options]="genreFilterOptions"
+        [ngModel]="state.selectedGenre()"
+        (ngModelChange)="onGenreChange($event)"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Filter by Genre"
+        class="w-48"
+      />
+
+      <p-button
+        label="Add Book"
+        icon="pi pi-plus"
+        (onClick)="isAddDialogOpen.set(true)"
+      />
+    </div>
+  </div>
+</header>
+
+<app-add-book-dialog [(visible)]="isAddDialogOpen" />

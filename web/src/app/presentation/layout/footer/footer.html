@@ -1,0 +1,9 @@
+<footer class="bg-surface-0 border-t border-surface-200 px-6 py-4 text-sm text-surface-500">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span>&copy; {{ currentYear }} Book Store Inventory</span>
+    <span>
+      Showing <strong>{{ state.books().length }}</strong> of
+      <strong>{{ state.totalCount() }}</strong> store books &bull; Catalog powered by Open Library
+    </span>
+  </div>
+</footer>

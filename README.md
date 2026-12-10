@@ -48,7 +48,7 @@ Commands
 
 -- Create migration  at : book-store-assessment\api run below command 
    --1 first run this 
-    dotnet ef migrations add InitialCreate   --project src\BookStore.Infrastructure    --startup-project src\BookStore.Api
+    dotnet ef migrations add InitialCreate --project src\BookStore.Infrastructure  --startup-project src\BookStore.Api
     
     2- after you run 1 suceessfully then ruun 2
     dotnet ef database update --project src\BookStore.Infrastructure --startup-project src\BookStore.Api
