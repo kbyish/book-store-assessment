@@ -32,7 +32,6 @@ namespace BookStore.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Genre")
@@ -42,10 +41,9 @@ namespace BookStore.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpenLibraryKey")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal?>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("TEXT");
 

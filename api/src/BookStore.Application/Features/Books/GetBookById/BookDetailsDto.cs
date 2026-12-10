@@ -10,5 +10,5 @@ public sealed record BookDetailsDto(
     string OpenLibraryKey,
     string Description,
     string Genre,
-    decimal Price,
+    decimal? Price,
     int Stock);

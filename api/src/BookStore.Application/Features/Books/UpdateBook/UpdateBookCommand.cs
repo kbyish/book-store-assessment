@@ -9,7 +9,7 @@ public sealed record UpdateBookCommand(
     int PublishedYear,
     string? CoverUrl,
     string OpenLibraryKey,
-    string Description,
+    string? Description,
     Genre Genre,
-    decimal Price,
+    decimal? Price,
     int Stock);

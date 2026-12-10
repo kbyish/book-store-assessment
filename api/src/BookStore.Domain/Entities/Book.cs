@@ -15,13 +15,13 @@ public class Book : BaseEntity
 
     public string? CoverUrl { get; private set; }
 
-    public string OpenLibraryKey { get; private set; } = null!;
+    public string? OpenLibraryKey { get; private set; }
 
-    public string Description { get; private set; } = null!;
+    public string? Description { get; private set; }
 
     public Genre Genre { get; private set; }
 
-    public decimal Price { get; private set; }
+    public decimal? Price { get; private set; } = null;
 
     public int Stock { get; private set; }
 
@@ -35,8 +35,8 @@ public class Book : BaseEntity
         string? isbn,
         int publishedYear,
         string? coverUrl,
-        string openLibraryKey,
-        string description,
+        string? openLibraryKey,
+        string? description,
         Genre genre,
         decimal price,
         int stock)
@@ -64,10 +64,10 @@ public class Book : BaseEntity
         string? isbn,
         int publishedYear,
         string? coverUrl,
-        string openLibraryKey,
-        string description,
+        string? openLibraryKey,
+        string? description,
         Genre genre,
-        decimal price,
+        decimal? price,
         int stock)
     {
         Title = title;

@@ -7,8 +7,7 @@ public sealed class UpdateBookHandler
 {
     private readonly IBookRepository _repository;
 
-    public UpdateBookHandler(
-        IBookRepository repository)
+    public UpdateBookHandler(IBookRepository repository)
     {
         _repository = repository;
     }
@@ -16,34 +15,11 @@ public sealed class UpdateBookHandler
     public async Task HandleAsync(
         Guid id,
         UpdateBookCommand command,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
-        Guard.AgainstNullOrEmpty(
-            command.Title,
-            nameof(command.Title));
-
-        Guard.AgainstNullOrEmpty(
-            command.Author,
-            nameof(command.Author));
-
-        Guard.AgainstNullOrEmpty(
-            command.OpenLibraryKey,
-            nameof(command.OpenLibraryKey));
-
-        Guard.AgainstNullOrEmpty(
-            command.Description,
-            nameof(command.Description));
-
-        if (command.Price <= 0)
-        {
-            throw new ArgumentException(
-                "Price must be greater than zero.");
-        }
-
-        if (command.Stock < 0)
-        {
-            throw new ArgumentException("Stock cannot be negative.");
-        }
+        Guard.AgainstNullOrEmpty(command.Title, nameof(command.Title));
+        Guard.AgainstNullOrEmpty(command.Author, nameof(command.Author));
 
         var book = await _repository.GetByIdAsync(id);
 
@@ -62,7 +38,8 @@ public sealed class UpdateBookHandler
             command.Description,
             command.Genre,
             command.Price,
-            command.Stock);
+            command.Stock
+        );
 
         await _repository.UpdateAsync(book);
     }

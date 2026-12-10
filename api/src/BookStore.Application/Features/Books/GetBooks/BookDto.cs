@@ -5,4 +5,4 @@ public sealed record BookDto(
     string Title,
     string Author,
     string Genre,
-    decimal Price);
+    decimal? Price);

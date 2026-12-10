@@ -21,10 +21,10 @@ namespace BookStore.Infrastructure.Migrations
                     Isbn = table.Column<string>(type: "TEXT", nullable: true),
                     PublishedYear = table.Column<int>(type: "INTEGER", nullable: false),
                     CoverUrl = table.Column<string>(type: "TEXT", nullable: true),
-                    OpenLibraryKey = table.Column<string>(type: "TEXT", nullable: false),
-                    Description = table.Column<string>(type: "TEXT", nullable: false),
+                    OpenLibraryKey = table.Column<string>(type: "TEXT", nullable: true),
+                    Description = table.Column<string>(type: "TEXT", nullable: true),
                     Genre = table.Column<int>(type: "INTEGER", nullable: false),
-                    Price = table.Column<decimal>(type: "TEXT", precision: 18, scale: 2, nullable: false),
+                    Price = table.Column<decimal>(type: "TEXT", precision: 18, scale: 2, nullable: true),
                     Stock = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

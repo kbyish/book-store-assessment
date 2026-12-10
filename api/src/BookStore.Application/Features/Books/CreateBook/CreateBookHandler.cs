@@ -8,43 +8,29 @@ public sealed class CreateBookHandler
 {
     private readonly IBookRepository _repository;
 
-    public CreateBookHandler(
-        IBookRepository repository)
+    public CreateBookHandler(IBookRepository repository)
     {
         _repository = repository;
     }
 
     public async Task<Guid> HandleAsync(
         CreateBookCommand command,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken
+    )
     {
-        Guard.AgainstNullOrEmpty(
-            command.Title,
-            nameof(command.Title));
+        Guard.AgainstNullOrEmpty(command.Title, nameof(command.Title));
 
-        Guard.AgainstNullOrEmpty(
-            command.Author,
-            nameof(command.Author));
+        Guard.AgainstNullOrEmpty(command.Author, nameof(command.Author));
 
         if (command.Price <= 0)
         {
-            throw new ArgumentException(
-                "Price must be greater than zero.");
+            throw new ArgumentException("Price must be greater than zero.");
         }
 
         if (command.Stock < 0)
         {
-            throw new ArgumentException(
-                "Stock cannot be negative.");
+            throw new ArgumentException("Stock cannot be negative.");
         }
-
-        Guard.AgainstNullOrEmpty(
-            command.OpenLibraryKey,
-            nameof(command.OpenLibraryKey));
-
-        Guard.AgainstNullOrEmpty(
-            command.Description,
-            nameof(command.Description));
 
         var book = new Book(
             command.Title,
@@ -56,7 +42,8 @@ public sealed class CreateBookHandler
             command.Description,
             command.Genre,
             command.Price,
-            command.Stock);
+            command.Stock
+        );
 
         await _repository.AddAsync(book);
 

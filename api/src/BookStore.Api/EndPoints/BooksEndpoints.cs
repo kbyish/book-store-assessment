@@ -18,7 +18,7 @@ public static class BooksEndpoints
                 GetBooksHandler handler,
                 CancellationToken ct) =>
             {
-                var result = await handler.HandleAsync( new GetBooksQuery(), ct);
+                var result = await handler.HandleAsync(new GetBooksQuery(), ct);
 
                 return Results.Ok(result);
             });
@@ -56,11 +56,7 @@ public static class BooksEndpoints
 
 
         group.MapPut("/{id:guid}",
-            async ( 
-                Guid id,
-                UpdateBookCommand command,
-                UpdateBookHandler handler,
-                CancellationToken ct) =>
+            async (Guid id, UpdateBookCommand command, UpdateBookHandler handler, CancellationToken ct) =>
             {
 
                 await handler.HandleAsync(id, command, ct);
@@ -68,17 +64,16 @@ public static class BooksEndpoints
                 return Results.NoContent();
             });
 
-        
-                group.MapDelete("/{id:guid}",
-            async (
-                Guid id,
-                DeleteBookHandler handler,
-                CancellationToken ct) =>
-            {
-                await handler.HandleAsync(
-                    new DeleteBookCommand(id),
-                    ct);
 
+        group.MapDelete("/{id:guid}",
+            async
+            (Guid id,
+                    DeleteBookHandler handler,
+                    CancellationToken ct
+            ) 
+             =>
+            {
+                await handler.HandleAsync(new DeleteBookCommand(id), ct);
                 return Results.NoContent();
             });
 
