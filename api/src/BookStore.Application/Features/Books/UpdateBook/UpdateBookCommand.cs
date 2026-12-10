@@ -3,7 +3,6 @@ using BookStore.Domain.Enums;
 namespace BookStore.Application.Features.Books.UpdateBook;
 
 public sealed record UpdateBookCommand(
-    Guid Id,
     string Title,
     string Author,
     string? Isbn,

@@ -56,20 +56,14 @@ public static class BooksEndpoints
 
 
         group.MapPut("/{id:guid}",
-            async (
+            async ( 
                 Guid id,
                 UpdateBookCommand command,
                 UpdateBookHandler handler,
                 CancellationToken ct) =>
             {
-                if (id != command.Id)
-                {
-                    return Results.BadRequest();
-                }
 
-                await handler.HandleAsync(
-                    command,
-                    ct);
+                await handler.HandleAsync(id, command, ct);
 
                 return Results.NoContent();
             });

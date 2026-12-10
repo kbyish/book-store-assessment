@@ -14,6 +14,7 @@ public sealed class UpdateBookHandler
     }
 
     public async Task HandleAsync(
+        Guid id,
         UpdateBookCommand command,
         CancellationToken cancellationToken)
     {
@@ -41,18 +42,14 @@ public sealed class UpdateBookHandler
 
         if (command.Stock < 0)
         {
-            throw new ArgumentException(
-                "Stock cannot be negative.");
+            throw new ArgumentException("Stock cannot be negative.");
         }
 
-        var book =
-            await _repository.GetByIdAsync(
-                command.Id);
+        var book = await _repository.GetByIdAsync(id);
 
         if (book is null)
         {
-            throw new KeyNotFoundException(
-                $"Book '{command.Id}' was not found.");
+            throw new KeyNotFoundException($"Book '{id}' was not found.");
         }
 
         book.Update(
